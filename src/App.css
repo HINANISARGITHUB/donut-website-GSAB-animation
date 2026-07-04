@@ -2,8 +2,8 @@
 @import "tailwindcss";
 body{
     min-height: 100vh;
-    font-family: "Special Gothic Condensed One", sans-serif;
-    background-color: #fadadd;
+   font-family: "Special Gothic Condensed One", sans-serif;
+  background-color: #fadadd;
     color: #73403c;
     overflow-x: hidden;
 
@@ -81,11 +81,11 @@ background-color: #fc9ead;
    color :#73403c;
     /* width: 80px; */
     transition: background-color 0.3s;
-   font-family: "Special Gothic Condensed One", sans-serif;
+    font-family: "Special Gothic Condensed One", sans-serif; 
 }
 
 .btn:hover {
-  background-color: #79513c;
+  background-color: #795137;
   color: #fc9ead;
   border: 1px solid #fc9ead;
 }
@@ -99,4 +99,47 @@ cursor: pointer;
 
 .data {
   margin-bottom: 50px;
+}
+
+
+.facebook {
+  display: inline-block;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1),
+  box-shadow 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+.facebook:hover {
+  transform: rotateY(120deg);
+  /* box-shadow:
+    0px 0px 7px #fc9ead inset,
+    0px 0px 7px #fc9ead; */
+}
+
+.instagram {
+  display: inline-block;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1),
+  box-shadow 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+.instagram:hover {
+  transform: rotateY(120deg);
+  /* box-shadow:
+    0px 0px 7px #fc9ead inset,
+    0px 0px 7px #fc9ead; */
+}
+
+.twitter {
+  display: inline-block;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1),
+  box-shadow 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+.twitter:hover {
+  transform: rotateY(120deg);
+  /* box-shadow:
+    0px 0px 7px #fc9ead inset,
+    0px 0px 7px #fc9ead; */
 }

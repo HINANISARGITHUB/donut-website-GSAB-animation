@@ -26,10 +26,12 @@
 
 const Donut = ({ img, indx, title, description }) => {
   return (
+    <>
+  
     <div className="relatives bg-white/80 rounded-3xl p-8 flex flex-col gap-4 item-center justify-center w-72">
 
       {indx == 3 ? (
-        <div className="third h-38 w-52"></div>
+        <div className="third h-38 w-48 ml-4"></div>
       ) : (
         <div
           style={{ backgroundImage: `url(${img})` }}
@@ -44,6 +46,8 @@ const Donut = ({ img, indx, title, description }) => {
         </p>
       </div>
     </div>
+    </>
+    
   );
 };
 

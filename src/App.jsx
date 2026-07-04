@@ -1,7 +1,7 @@
 import "./App.css";
 import Donut from "./Donut";
 import Navbar from "./Navbar";
-import Offer from "./Offer"
+import Footer from "./footer";
 import sprinkle from "./assets/sprinkle.png";
 import heroDonate from "./assets/hero-donate.png";
 import donut1 from "./assets/donut-1.png";
@@ -10,6 +10,7 @@ import donut3 from "./assets/donut-3.png";
 import donut4 from "./assets/donut-4.png";
 import donut5 from "./assets/donut-5.png";
 import donut6 from "./assets/donut-6.png";
+import flavorDonut from "./assets/flavor-donut.png";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -23,10 +24,12 @@ const App = () => {
       //  capture the state of the ".second" and ".third" elements before the animation starts...2
       const secondState = Flip.getState(".second");
       const thirdState = Flip.getState(".third");
+      const forthState = Flip.getState(".forth");
+      const fifthState = Flip.getState(".fifth");
 
       // flip animation configuration (rotate 360 degree in reverse, no easing, 1 second duration)...3
       const flipConfig = {
-        rotate: -360,
+        rotate: 360,
         ease: "none",
         duration: 1,
       };
@@ -35,25 +38,51 @@ const App = () => {
         scrollTrigger: {
           trigger: ".section-1",
           start: "clamp (center center)",
-          endTrigger: ".third",
+          endTrigger: ".fifth",
           end: "clamp(center top)",
-          scrub: 1,
+          scrub: true,
           ease: "none",
         },
       });
+
+      //////////////////////////////////////////////////////
+
+      ///////////////////////////////////////////////////////
 
       // first Flip animation: morph ".donut" to match the layout of ".second"....4
       tl.add(Flip.fit(".donut", secondState, flipConfig));
 
       // second flip animation: morph ".donut" to match the lay out ".third", with a delay of 0.5 seconds
       tl.add(Flip.fit(".donut", thirdState, flipConfig));
+
+      ////////////////////////////////////////////////
+      tl.add(Flip.fit(".donut", forthState, flipConfig));
+
+      //////////////////////////////////////////////////
+
+      tl.add(Flip.fit(".donut", fifthState, flipConfig));
+
+      // optional for all rotation with 4 classes
+
+      gsap.to(".donut", {
+        rotate: "+=560", // 4 full rotations for smooth effect
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".section-1",
+          start: "top top",
+          end: "bottom+=3000 top", // adjust scroll length for smoothness
+          scrub: true, // links rotation to scroll
+        },
+      });
+
+      //////////////////////////////
     });
   });
   return (
     <>
-    <section>
-      <Navbar/>
-    </section>
+      <section>
+        <Navbar />
+      </section>
       <section className="relatives h-screen section-1 mt-16">
         <div
           style={{ backgroundImage: `url(${sprinkle})` }}
@@ -76,10 +105,10 @@ const App = () => {
         <div className="h-full flex items-center justify-center">
           <div className="flex-1/2">
             <div
-              className=" absolute top-1/2 left-1/12 -translate-y-1/2 h-76 w-76 second " /* bg-amber-200 */
+              className=" absolute top-1/2 left-1/12 -translate-y-1/2 h-85 w-85 second" /* bg-amber-200 */
             ></div>
           </div>
-          <div className="flex-1/2 pr-30 space-y-4 mb-24">
+          <div className="flex-1/2 pr-30 space-y-4 mb-34">
             <h2 className="text-6xl font-bold">
               Where Every Bite is Worth <br />
               the Calories
@@ -97,8 +126,17 @@ const App = () => {
       </section>
 
       {/* 3rd */}
-      <section className="relative flex items-center justify-center h-screen p-20">
+
+      {/* <section className="relative flex items-center justify-center h-screen p-20 bg-amber-200">
+      <div className="grid grid-cols-3 gap-14 place-content-center">  */}
+
+      <section className="relative flex items-center  justify-center h-screen p-2">
         <div className="grid grid-cols-3 gap-14 place-content-center">
+          {/* Heading – full width */}
+          <h1 className="col-span-3 text-7xl font-bold text-center mt-8 ">
+            Popular <span className="ml-2">Product</span>
+          </h1>
+
           {/* <Donut img={donut1} indx="1" /> */}
           {/* <Donut img={donut2} indx="2" /> */}
           {/* <Donut img={donut3} indx="3" />
@@ -121,6 +159,9 @@ const App = () => {
           <Donut
             img={donut3}
             indx={3}
+            width={10}
+            height={10}
+            className="justify-center"
             title="Chocolate Sprinkle"
             description="Soft chocolate donut topped with colorful sprinkles. Flavorful, perfectly balanced, and freshly baked, it offers a fun, delicious taste that feels homemade while maintaining premium quality and freshness."
           />
@@ -147,10 +188,36 @@ const App = () => {
         </div>
       </section>
 
-      {/* offer */}
-      <section>
-        <Offer/>
+      {/* 4th*/}
+      <section className="text-gray-600 body-font">
+        <div className="container px-4 py-4 mx-auto flex flex-wrap flex-col mt-70">
+          <div className=" absolute  h-48 w-60 ml-52 forth"></div>
+          <div>
+            <img
+              className="xl:w-1/2 h-45 lg:w-1/3 md:w-1/2 w-2/3 block  ml-96 mb-10 object-cover object-center rounded"
+              alt="hero"
+              src={flavorDonut}
+            />
+          </div>
+
+          <div className="flex flex-col text-center w-full">
+            <h1 className="text-6xl font-medium  mb-4 text-[#73403c]">
+              Pure Chocolate Bliss for Chocolate Lovers
+            </h1>
+            <p className="lg:w-2/3 text-[20px] mt-4 mx-auto leading-relaxed  text-[#73403c] opacity-80">
+              Calling all chocolate lovers! Our newly launched
+              chocolate-flavored donut is made just for you. Rich, indulgent,
+              and crafted with premium cocoa, it delivers an intense chocolate
+              taste in every bite. Soft, freshly baked, and perfectly balanced,
+              this donut feels homemade while offering top-quality flavor. If
+              you truly love chocolate, this is the treat you’ve been waiting
+              for...❤
+            </p>
+          </div>
+        </div>
       </section>
+
+      <Footer />
     </>
   );
 };
